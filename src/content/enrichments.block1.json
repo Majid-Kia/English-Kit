@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "block": 1,
+  "enrichments": {
+    "w01d01": {
+      "exampleEn": "My neighbor is always early. He leaves home at seven.",
+      "possibleAnswersEn": [
+        "It takes me about forty minutes to get ready for work.",
+        "My friend starts his day with a short walk.",
+        "When I'm late, I skip breakfast."
+      ],
+      "transferCueFa": "آخر هفته‌ها یکی از اعضای خانواده یا هم‌خانه‌ات صبحش را چطور می‌گذراند؟ دو جملهٔ کامل بگو."
+    },
+    "w01d02": {
+      "exampleEn": "She is busy today. She checks her email after lunch.",
+      "possibleAnswersEn": [
+        "I'm in a hurry when I have an early meeting.",
+        "My colleague checks the schedule before every meeting.",
+        "I'm ready for a trip when my bag is packed and my tickets are on my phone."
+      ],
+      "transferCueFa": "یک مغازه‌دار یا راننده را تصور کن: الان در چه وضعیتی است و هر روز چه کاری انجام می‌دهد؟"
+    },
+    "w01d03": {
+      "exampleEn": "I take the stairs because the lift is slow, so I get a little exercise.",
+      "possibleAnswersEn": [
+        "I take the side street because it's quieter, so I arrive more relaxed.",
+        "I prefer exercising in the evening because I have more energy then.",
+        "I plan my day the night before. That's why I save time in the morning."
+      ],
+      "transferCueFa": "برای خرید هفتگی، فروشگاه نزدیک را انتخاب می‌کنی یا ارزان‌تر را؟ انتخابت را با because و so بگو."
+    },
+    "w01d04": {
+      "exampleEn": "I try not to use jargon. We discuss the problem, not the code.",
+      "possibleAnswersEn": [
+        "In product meetings, I try not to discuss technical details.",
+        "When the page is slow, customers leave before they finish.",
+        "The page loads slowly, so I'd check the largest requests first."
+      ],
+      "transferCueFa": "به یکی از اعضای خانواده بگو چرا اینترنت خانه گاهی کند می‌شود؛ بدون هیچ اصطلاح فنی."
+    },
+    "w01d05": {
+      "exampleEn": "The tool suggests a fix, but engineers decide what to ship.",
+      "possibleAnswersEn": [
+        "AI helps me write the first draft of a test.",
+        "I make the final call on what goes into the release.",
+        "The last time, I changed its suggestion because it didn't fit our code style."
+      ],
+      "transferCueFa": "یک اپ مسیریاب چه چیزی پیشنهاد می‌دهد و تصمیم آخر با کیست؟ نظر، دلیل و یک مثال بگو."
+    },
+    "w01d06": {
+      "exampleEn": "Most of the time I walk after dinner. One reason is that it helps me sleep.",
+      "possibleAnswersEn": [
+        "Most of the time, I write a short to-do list before I start work.",
+        "One reason is that it keeps me calm when the day gets busy.",
+        "With half the time, I write only the top three tasks."
+      ],
+      "transferCueFa": "حالا همین را دربارهٔ عادت یک دوست بگو: چه می‌کند، چرا، و در سفر چه تغییری می‌کند؟"
+    },
+    "w02d01": {
+      "exampleEn": "Yesterday I left at six and got home late.",
+      "possibleAnswersEn": [
+        "Yesterday after work I went to the supermarket.",
+        "On my way home it started to rain, so I took a taxi.",
+        "In the end, I cooked at home and went to bed early."
+      ],
+      "transferCueFa": "آخر هفتهٔ گذشتهٔ یک دوست یا همکار را تعریف کن: کجا رفت و آخرش چه شد؟"
+    },
+    "w02d02": {
+      "exampleEn": "At first we wanted pizza. Then we saw the queue. Eventually we cooked at home.",
+      "possibleAnswersEn": [
+        "At first, I planned to meet a friend downtown.",
+        "Then it turned out that the café was closed.",
+        "Eventually, we decided to walk in the park instead."
+      ],
+      "transferCueFa": "خریدی که طبق برنامه پیش نرفت: سه اتفاق را به ترتیب بگو، بعد یک بار از نتیجه شروع کن."
+    },
+    "w02d03": {
+      "exampleEn": "We moved the meeting by one hour. I can wait until three.",
+      "possibleAnswersEn": [
+        "Could we extend the deadline by two days?",
+        "I can wait until Friday.",
+        "So, can we agree on a date? Is Friday the new deadline?"
+      ],
+      "transferCueFa": "با صاحب‌خانه یا تعمیرکار حرف می‌زنی: زمان قرار را یک ساعت جابه‌جا کن و ساعت جدید را تأیید بگیر."
+    },
+    "w02d04": {
+      "exampleEn": "I noticed the bill was wrong. I suggested checking it, and we agreed to call the shop.",
+      "possibleAnswersEn": [
+        "I noticed that our tests were slow.",
+        "I suggested running only the changed tests first.",
+        "We agreed to try it for one week."
+      ],
+      "transferCueFa": "برنامه‌ریزی یک سفر یا مهمانی با دوستان: تو چه چیزی دیدی و چه پیشنهادی دادی، و جمع چه تصمیمی گرفت؟"
+    },
+    "w02d05": {
+      "exampleEn": "I missed my stop. I realized it two stations later. Since then, I’ve set an alarm.",
+      "possibleAnswersEn": [
+        "Last week I missed a message from a teammate.",
+        "I realized it when she asked me again the next morning.",
+        "Since then, I’ve kept a short checklist, and now I check it every evening."
+      ],
+      "transferCueFa": "یک اشتباه کوچک در آشپزی یا خرید: چه شد، چطور فهمیدی، و حالا چه کار متفاوتی می‌کنی؟"
+    },
+    "w02d06": {
+      "exampleEn": "What happened was the train stopped. I decided to take a bus, and the result was I arrived on time.",
+      "possibleAnswersEn": [
+        "What happened was my laptop stopped working before a call.",
+        "I could wait for a repair or borrow another laptop, so I decided to borrow one.",
+        "The result was that I joined on time. I know because the meeting started as planned."
+      ],
+      "transferCueFa": "همان الگو در موقعیتی دیگر: یک مشکل غیرمنتظره در سفر یا خانه؛ اقدام خودت و نتیجه را بگو."
+    }
+  }
+}

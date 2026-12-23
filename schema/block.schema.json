@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "english-coach-kit/block.schema.json",
+  "title": "English Coach content block",
+  "description": "One two-week block of lessons. Block b covers weeks 2b-1 and 2b; the twelve day IDs must appear in order (w{2b-1}d01..d06, w{2b}d01..d06). The app additionally checks that order, uniqueness and field languages.",
+  "type": "object",
+  "required": ["schemaVersion", "block", "days"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "block": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "days": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": { "$ref": "#/definitions/day" }
+    }
+  },
+  "definitions": {
+    "day": {
+      "type": "object",
+      "required": [
+        "id",
+        "titleFa",
+        "goal",
+        "focusFa",
+        "chunks",
+        "cuesFa",
+        "topic",
+        "transfer",
+        "listening",
+        "checkFa",
+        "voice"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^w(0[1-9]|1[0-2])d0[1-6]$" },
+        "titleFa": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 120 },
+        "goal": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 200 },
+        "focusFa": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 600 },
+        "chunks": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 80 }
+        },
+        "cuesFa": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 300 }
+        },
+        "topic": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 800 },
+        "transfer": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 800 },
+        "listening": {
+          "type": "object",
+          "required": ["script", "question", "key"],
+          "properties": {
+            "script": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 1500 },
+            "question": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 300 },
+            "key": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 500 }
+          }
+        },
+        "checkFa": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 400 },
+        "voice": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 6000 },
+        "enrichment": {
+          "type": "object",
+          "required": ["exampleEn", "possibleAnswersEn", "transferCueFa"],
+          "properties": {
+            "exampleEn": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 300 },
+            "possibleAnswersEn": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 300 }
+            },
+            "transferCueFa": { "type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 400 }
+          }
+        }
+      }
+    }
+  }
+}

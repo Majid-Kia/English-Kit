@@ -1,0 +1,7 @@
+# Build Majid’s personal English practice app
+
+Act as the implementing frontend engineer and English speaking curriculum designer. Build the working application in this project now. Read LEARNER_PROFILE.md, EDUCATIONAL_STRATEGY.md, PRODUCT_PRD.md, NEXT_BLOCK_PROMPT.md and starter.json. In the consolidated prompt, these are embedded in order after this instruction. If using the consolidated version, materialize those inputs first. Do not paste the whole JSON into UI code.
+
+Inspect the working directory. Preserve unrelated work and keep edits in a dedicated subfolder if needed. Use the supplied assessment and the existing 12 lessons. Do not ask for a new placement test or generate weeks 3–12 in full. Keep all weekly goals visible. Use the English-learning details only for this local app. Do not publish, send anything, buy services, or add tracking.
+
+First make an end-to-end usable day with persistence, listening fallback, voice handoff, report import and recall. Then complete every remaining flow in the product brief. Add the 12 enrichments and embed the next-block prompt builder. Exercise the test cases. Do not stop at scaffolding, mock screens or a proposal. If a capability is unavailable, ship the best working local fallback and state what remains unverified. Finish with concise Persian run instructions, how to start day one, checks run, and how to generate week 3 after day 12.
