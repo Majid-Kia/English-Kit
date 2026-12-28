@@ -97,7 +97,7 @@ Exercised by hand in a Chromium browser against the production build, phone (375
 
 - complete day-one flow, including finishing the day with real minutes
 - refresh in the middle of the drill (resumes on the same cue, timer continues)
-- day-six cold start (speaking sample first, no hints visible, other steps locked)
+- day six opens with the speaking sample and no hints. Every lesson step is selectable from the start, and skipping ahead leaves earlier steps unfinished.
 - absent speech and absent clipboard (fallback paths)
 - report import: JSON inside prose and code fences, inert HTML, repeat import, mismatched session,
   invalid values, manual entry

@@ -100,13 +100,11 @@ function Stepper({
   blocks,
   p,
   active,
-  next,
   onSelect,
 }: {
   blocks: BlockId[];
   p: ProgressRow;
   active: BlockId | null;
-  next: BlockId | null;
   onSelect: (b: BlockId) => void;
 }) {
   return (
@@ -115,27 +113,23 @@ function Stepper({
         {blocks.map((b, i) => {
           const done = p.doneBlocks.includes(b);
           const current = b === active;
-          const reachable = done || b === next;
           return (
-            <li key={b} className="min-w-0 flex-1">
+            <li key={b} className="min-w-16 flex-1">
               <button
                 type="button"
-                disabled={!reachable}
                 aria-current={current ? 'step' : undefined}
                 onClick={() => onSelect(b)}
-                className={`flex w-full min-w-16 flex-col items-center gap-0.5 rounded-xl border px-1 py-2 text-xs font-semibold ${
+                className={`flex w-full flex-col items-center gap-0.5 rounded-xl border px-1 py-2 text-xs font-semibold ${
                   current
                     ? 'border-brand bg-brand text-white'
                     : done
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                      : reachable
-                        ? 'border-stone-300 bg-white text-ink'
-                        : 'border-stone-200 bg-stone-100 text-stone-500'
+                      : 'border-stone-300 bg-white text-ink hover:bg-brand-soft'
                 }`}
               >
                 <span aria-hidden="true">{done ? '✓' : fa(i + 1)}</span>
                 <span className="truncate">{BLOCK_FA[b]}</span>
-                <span className="sr-only">{done ? ' (انجام شد)' : current ? ' (گام فعلی)' : reachable ? '' : ' (هنوز باز نشده)'}</span>
+                <span className="sr-only">{done ? ' (انجام شد)' : current ? ' (گام فعلی)' : ''}</span>
               </button>
             </li>
           );
@@ -204,8 +198,7 @@ export default function LessonPage() {
   const p = stored ?? emptyProgress(dayId ?? 'w01d01');
   const blocks = day ? dayBlocks(p, day.dayNum) : [];
   const next = day ? nextBlock(p, day.dayNum) : null;
-  const canShow = (b: BlockId | null): b is BlockId => !!b && blocks.includes(b) && (p.doneBlocks.includes(b) || b === next);
-  const active: BlockId | null = canShow(selected) ? selected : (next ?? null);
+  const active = selected && blocks.includes(selected) ? selected : next;
   const activeOpen = !!active && !p.doneBlocks.includes(active) && !p.completedOn;
   const timer = useLessonTimer(dayId ?? '', p, activeOpen ? active : null, settings.showTimer && settings.autoTimer, !!day && stored !== undefined);
 
@@ -253,7 +246,7 @@ export default function LessonPage() {
             خروج و ادامه بعداً
           </Link>
         </div>
-        <Stepper blocks={blocks} p={p} active={allDone && !selected ? null : active} next={next} onSelect={setSelected} />
+        <Stepper blocks={blocks} p={p} active={active} onSelect={setSelected} />
         <div className="flex flex-wrap items-center justify-between gap-2">
           {settings.showTimer && activeOpen && active ? (
             <div className="flex items-center gap-2">

@@ -47,6 +47,15 @@ describe('lesson structure', () => {
     expect(nextBlock(p, 1)).toBe('focus');
     expect(remainingMinutes(p, 1)).toBe(55);
   });
+  it('credits only the chosen block when completing a lesson out of order', () => {
+    const start = emptyProgress('w01d01', 0);
+    for (const block of blocksFor(1, 'full', false).slice(1)) {
+      const progress = withBlockDone(start, block);
+      expect(progress.doneBlocks).toEqual([block]);
+      expect(dayFraction(progress, 1)).toBeCloseTo(1 / 6);
+      expect(nextBlock(progress, 1)).toBe('recall');
+    }
+  });
   it('resumes at the unfinished activity and never doubles the load', () => {
     let p = emptyProgress('w01d02', 0);
     for (const b of ['recall', 'focus', 'drill'] as const) p = withBlockDone(p, b);
