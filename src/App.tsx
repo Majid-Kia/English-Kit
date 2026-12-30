@@ -1,9 +1,11 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { createHashRouter, NavLink, Outlet, RouterProvider } from 'react-router-dom';
 import { Loading, StorageBanner, Toasts } from './components/ui';
 import { useRecallQueue } from './data/hooks';
 import { fa } from './lib/dates';
+import { isSignedIn } from './lib/auth';
 import LessonPage from './features/lesson/LessonPage';
+import LoginPage from './features/login/LoginPage';
 import ReviewPage from './features/review/ReviewPage';
 import RoadmapPage from './features/roadmap/RoadmapPage';
 import SettingsPage from './features/settings/SettingsPage';
@@ -109,10 +111,11 @@ const router = createHashRouter([
 ]);
 
 export default function App() {
+  const [signedIn, setSignedIn] = useState(isSignedIn);
   return (
     <>
       <Toasts />
-      <RouterProvider router={router} />
+      {signedIn ? <RouterProvider router={router} /> : <LoginPage onSignedIn={() => setSignedIn(true)} />}
     </>
   );
 }

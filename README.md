@@ -4,7 +4,8 @@ A personal, local-first English speaking practice app: twelve weeks, six one-hou
 from the learner profile, teaching strategy and product brief in this folder. The interface is Persian
 (RTL); everything to be spoken or heard is English.
 
-There is no account, server, sync or tracking. All data stays in this browser (IndexedDB). The app
+There is no server, sync or tracking. A simple login screen (`src/lib/auth.ts`) keeps casual visitors out;
+its values are in the public code, so it is not real security. All data stays in this browser (IndexedDB). The app
 never calls an AI service: you copy a prompt into ChatGPT Voice or Claude yourself and paste the
 report back.
 
